@@ -42,24 +42,24 @@ struct Annotations {
 
 #[derive(Deserialize, Debug)]
 struct OntologyConfig {
-    annotations: Annotations,
+    annotations: Option<Annotations>,
     id: String,
     versionIri: Option<String>,
     title: Option<String>,
     namespace: String,
-    preferredPrefix: String,
+    preferredPrefix: Option<String>,
     description: Option<String>,
     homepage: Option<String>,
     fileLocation: String,
     oboSlims: bool,
-    reasonerType: ReasonerType,
+    reasonerType: Option<ReasonerType>,
     baseUris: Vec<String>,
     labelProperty: String,
     synonymProperties: Vec<String>,
     hierarchicalProperties: Vec<String>,
     hiddenProperties: Vec<String>,
-    internalMetadataProperties: Vec<String>,
-    skos: bool,
+    internalMetadataProperties: Option<Vec<String>>,
+    skos: Option<bool>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -126,7 +126,7 @@ fn transformO(o: &Ontology) -> OlsOntology {
         id: o.ontologyId.clone(),
         ontology_purl: o.config.fileLocation.clone(),
         title: o.config.title.clone(),
-        preferredPrefix: Some(o.config.preferredPrefix.clone()),
+        preferredPrefix: o.config.preferredPrefix.clone(),
         uri: o.config.id.clone(),
         description: o.config.description.clone(),
         homepage: o.config.homepage.clone(),
